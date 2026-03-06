@@ -1,0 +1,41 @@
+<div class="head" [ngClass]="getHeadClass()">
+  <div class="head-content">
+    
+    <!-- Partie gauche : Logo + Titre -->
+    <div class="head-content-left">
+      <img src="assets/images/logo-EN.jpg" alt="Logo" class="logo" />
+      <div class="vertical-separator"></div>
+      <span class="title">منصة تتبع تفويض الاعتمادات </span>
+    </div>
+
+    <!-- Partie droite : Langue + Utilisateur -->
+    <div class="head-content-right">
+      
+      <!-- Sélecteur de langue (désactivé si inutile) -->
+      <div class="head-menu-item" *ngIf="false">
+        <div class="lang-select" (click)="changeLanguage()">
+          <i class="fas fa-language"></i>
+          <span>{{ lang === 'fr' ? 'العربية' : 'Français' }}</span>
+        </div>
+      </div>
+
+      <!-- Avatar + Menu utilisateur -->
+      <div class="user-menu-container">
+        <div class="avatar-wrapper" (click)="toggleMenu()">
+          <button class="head-menu-item-btn">
+            <i class="fas fa-user"></i>
+          </button>
+          <span class="status-indicator pulse"></span>
+        </div>
+
+        <div class="dropdown-menu" *ngIf="showMenu">
+          <p class="welcome-text">{{ userName }}</p>
+          <button class="logout-btn" (click)="logout()">
+            {{ 'buttons.deconnecter' | translate }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

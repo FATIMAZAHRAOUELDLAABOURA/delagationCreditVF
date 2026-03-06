@@ -1,0 +1,35 @@
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rubrique-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rubrique-table th, .rubrique-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+mat-form-field, input, mat-select {
+  width: 100%;
+}
+.global-type-budget {
+  display: flex;
+  gap: 16px; /* espace entre les champs */
+  flex-wrap: wrap; /* passe à la ligne sur petit écran */
+  margin-bottom: 16px;
+  margin-top: 16px;
+}
+
+.global-type-budget .half-width {
+  flex: 1 1 48%; /* largeur 48% mais s’adapte si l’écran est petit */
+  min-width: 250px; /* optionnel : largeur mini pour petit écran */
+}
+.ligne-bloquee {
+  opacity: 0.6;
+}

@@ -1,0 +1,55 @@
+.parametrage-container {
+  max-width: 950px;
+  margin: auto;
+  padding: 25px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.settings-card {
+  padding: 25px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-top: 15px;
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.add-row mat-form-field {
+  flex: 1;
+}
+
+table {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+.mat-header-row {
+  background-color: #f8fafc !important;
+}
+
+.mat-row:hover {
+  background-color: #eef6ff !important;
+}
+
+button[color="warn"]:hover {
+  background-color: rgba(220, 53, 69, 0.15) !important;
+}
+
+.custom-tabs .mat-tab-label {
+  font-size: 16px;
+  font-weight: 500;
+}

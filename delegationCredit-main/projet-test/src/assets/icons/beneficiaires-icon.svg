@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#f47b20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Personne principale -->
+  <circle cx="32" cy="20" r="8"/>
+  <path d="M24 36c0-4 8-4 8-4s8 0 8 4v12H24V36z"/>
+  
+  <!-- Personne secondaire gauche -->
+  <circle cx="16" cy="28" r="5"/>
+  <path d="M12 36c0-3 8-3 8-3s8 0 8 3v8H12v-8z"/>
+  
+  <!-- Personne secondaire droite -->
+  <circle cx="48" cy="28" r="5"/>
+  <path d="M44 36c0-3 8-3 8-3s8 0 8 3v8H44v-8z"/>
+</svg>

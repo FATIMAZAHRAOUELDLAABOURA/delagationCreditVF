@@ -1,0 +1,9 @@
+<ng-container *ngIf="showLayout; else authOnly">
+  <app-sidenav *ngIf="isLoggedIn" (onToggleSideNav)="onToggleSideNav($event)"></app-sidenav>
+  <app-header [collapsed]="isSideNavCollapsed" [screenWidth]="screenWidth"></app-header>
+  <app-body [collapsed]="isSideNavCollapsed" [screenWidth]="screenWidth"></app-body>
+</ng-container>
+
+<ng-template #authOnly>
+  <router-outlet></router-outlet>
+</ng-template>

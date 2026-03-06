@@ -1,0 +1,183 @@
+
+/*//////////////////////////////////*/
+
+/* === Titre === */
+mat-card-title {
+  font-size: 1.6em;
+  font-weight: 600;
+  color: #00695c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === En-tête (bouton ajouter) === */
+.header {
+  display: flex;
+  justify-content: space-between; /* ✅ input à gauche, bouton à droite */
+  align-items: center;
+  flex-wrap: wrap; /* ✅ responsive : passe en colonne sur petits écrans */
+  gap: 15px;
+  padding: 10px 0 5px 0;
+}
+
+/* === Formulaire de recherche === */
+.search-form {
+  flex: 0 0 auto; /* ❌ n’occupe pas tout l’espace */
+  margin-right: 15px;
+
+}
+
+.search-form mat-form-field {
+  width: 250px; /* ✅ largeur maîtrisée */
+  border-radius: 8px;
+}
+
+/* === Bouton Ajouter === */
+.header button {
+  font-weight: 500;
+  background-color: #00796b !important;
+  color: white !important;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 105, 92, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-left: 15px;
+}
+.sidenav-root {
+  min-height: 100vh;
+}
+
+/* Card */
+.projet-card {
+  margin: 16px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.search-form { flex: 1 1 40%; max-width: 480px; }
+.actions-right { display:flex; gap:8px; align-items:center; }
+
+/* Table */
+.table-container { overflow:auto; }
+
+/* Sidebar */
+.details-sidebar {
+  width: 420px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.06);
+}
+
+.details-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom: 8px;
+}
+
+.detail-section p { margin: 6px 0; font-size: 14px; }
+
+/* Rubrique table */
+.rubrique-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.rubrique-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.rubrique-table .num {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* messages none */
+.no-rubrique { color: #777; font-style: italic; margin: 6px 0; }
+
+.etat-valide {
+  background-color: #e8f5e9 !important; /* vert léger */
+}
+
+.etat-soumis {
+  background-color: #fff9c4 !important; /* jaune léger */
+}
+
+.etat-rejete {
+  background-color: #ffebee !important; /* rouge léger */
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* =========================
+   COULEURS DES ACTIONS
+========================= */
+
+.action-edit mat-icon {
+  color: #1976d2; /* bleu */
+}
+
+.action-delete mat-icon {
+  color: #d32f2f; /* rouge */
+}
+
+.action-details mat-icon {
+  color: #455a64; /* gris foncé */
+}
+
+.action-send mat-icon {
+  color: #388e3c; /* vert */
+}
+
+.action-suivi mat-icon {
+  color: #7b1fa2; /* violet */
+}
+
+/* Désactivé */
+button[disabled] mat-icon {
+  color: #bdbdbd !important;
+}
+
+.btn-green {
+  color: #16a34a; /* vert pro */
+}
+
+.btn-green:hover:not(:disabled) {
+  color: #15803d;
+}
+
+.btn-green:disabled {
+  color: #9ca3af; /* gris */
+}
+.btn-orange {
+  color: #f97316; /* orange vif */
+}
+
+.btn-orange:hover:not(:disabled) {
+  color: #c2410c; /* orange foncé au survol */
+}
+
+.btn-orange:disabled {
+  color: #9ca3af; /* gris si désactivé */
+}
+
+
+
+
+
+

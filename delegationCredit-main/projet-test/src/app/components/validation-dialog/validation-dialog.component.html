@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>✔️ قرار بخصوص المشروع</h2>
+<mat-dialog-content>
+  <p>هل تريد المصادقة أو الرفض لهذا المشروع ؟</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+<button mat-raised-button color="warn" (click)="choisir('REJETEE')">
+  ❌ رفض
+</button>
+<button mat-raised-button color="primary" (click)="choisir('VALIDEE')">
+  ✔️ مصادقة
+</button>
+<button mat-raised-button color="basic" (click)="choisir('SURSEOIR')">
+  ⏸️ تأجيل القرار
+</button>
+  <button mat-raised-button color="accent"
+        (click)="demanderCorrection()"
+        [disabled]="data.decision === 'VALIDEE' || data.decision === 'REJETEE'|| data.decision === 'SURSEOIR'">
+  📝 طلب تعديل
+</button>
+</mat-dialog-actions>

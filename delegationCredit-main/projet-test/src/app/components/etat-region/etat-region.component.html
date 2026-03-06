@@ -1,0 +1,152 @@
+<div class="filters" style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;"> 
+  <!-- Sélection de l'année -->
+  <mat-form-field appearance="outline" floatLabel="always">
+    <mat-label>السنة</mat-label>
+    <mat-select [(ngModel)]="selectedYear" (selectionChange)="loadEtat()">
+      <mat-option *ngFor="let y of years" [value]="y">{{ y }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Sélection de la région -->
+  <mat-form-field appearance="outline" floatLabel="always">
+    <mat-label>الجهة</mat-label>
+    <mat-select [(ngModel)]="selectedRegion" (selectionChange)="loadEtat()">
+      <mat-option *ngFor="let item of regionlist" [value]="item">{{ item | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Bouton désactivé si l'un des deux n'est pas choisi -->
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="generateWord()"
+    [disabled]="!selectedYear || !selectedRegion">
+    تحميل التقرير word
+  </button>
+</div>
+
+<div class="etat-container" id="etat-container" *ngIf="etatRegion"  style="direction: rtl; text-align: right; font-family: Arial, Tahoma;">
+  <h2>📌 الوضعية المالية لجهة {{ etatRegion.region | translate }} لسنة {{ etatRegion.annee }}</h2>
+  <p class="intro">
+وفي إطار تنفيذ برنامج عمل التعاون الوطني برسم سنة {{ etatRegion.annee }}، تم تفويض مبلغ {{ etatRegion.totalDelegue | number:'1.2-2' }} درهم لفائدة المديرية الجهوية لجهة {{ etatRegion.region | translate }}، يخصص منه مبلغ {{ etatRegion.investissement | number:'1.2-2' }} درهم لنفقات الاستثمار، ومبلغ {{ etatRegion.fonctionnement | number:'1.2-2' }} درهم لنفقات التسيير.
+  </p>
+  <!-- ===================================================== -->
+  <!-- Répartition des investissements par type de budget -->
+  <!-- ===================================================== -->
+  <div class="investissement-par-type" *ngIf="etatRegion.investissementByType?.length">
+<p> بالنسبة للاعتمادات الخاصة بنفقات الاستثمار، تم تفويض مبلغ {{ etatRegion.investissement | number:'1.2-2' }} درهم مقسم على الشكل التالي: </p>
+    <ul>
+      <li *ngFor="let item of etatRegion.investissementByType">
+        {{ item.montant | number:'1.2-2' }} درهم من {{ item.typeBudget }}
+      </li>
+    </ul>
+  </div>
+  <!-- ===================================================== -->
+  <!-- 🔥 Liste des projets selon typeBudgetGlobal -->
+  <!-- ===================================================== -->
+  <div *ngIf="etatRegion.projetsByTypeBudgetGlobal?.length">
+<p>وذلك لإنجاز المشاريع التالية:</p>
+    <div *ngFor="let item of etatRegion.projetsByTypeBudgetGlobal" class="projets-item">
+<p>في إطار<strong>{{ item.typeBudgetGlobal }}</strong>  :</p>
+      <div class="projets-list">
+        <div *ngFor="let projet of item.projets">- {{ projet }}</div>
+      </div>
+    </div>
+  </div>
+  <!-- ===================================================== -->
+  <!-- 🔥 TABLEAU : تفاصيل استعمال الاعتمادات المفوضة -->
+  <!-- ===================================================== -->
+  <div *ngIf="etatRegion.detailsInvestissement?.length" class="table-section">
+    <h3>📊وقد تم توزيع الميزانية السالفة الدكر حسب الاضلع المالية كما يلي :</h3>
+    <table class="table table-bordered tableau-invest">
+      <thead>
+        <tr>
+          <th>الأضلع المالية</th>
+          <th *ngFor="let col of etatRegion.typeBudgets">{{ col }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of etatRegion.detailsInvestissement">
+          <td><strong>{{ row.label }}</strong></td>
+          <td *ngFor="let col of etatRegion.typeBudgets">{{ row[col] | number:'1.2-2' }}</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>المجموع</strong></td>
+          <td *ngFor="let col of etatRegion.typeBudgets"><strong>{{ rowTotals[col] | number:'1.2-2' }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<!-- TABLEAUX PAR TYPE DE BUDGET AVEC PROJETS EN COLONNE -->
+   <div *ngIf="etatRegion.detailsInvestissement?.length" >
+     <h3>و تتضمن الجداول التالية تفاصيل استعمال الاعتمادات المفوضة:</h3>
+   </div>
+  <div *ngFor="let typeBudget of etatRegion.typeBudgets" class="table-section">
+    <h3>📊 {{ typeBudget }} :</h3>
+
+    <table class="table table-bordered tableau-invest">
+      <thead>
+        <tr>
+          <th>الأضلع المالية</th>
+          <th *ngFor="let projet of projetsByBudget[typeBudget]">{{ projet }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rubriquesByBudget[typeBudget]">
+          <td>{{ r.nomRubrique }}</td>
+          <td *ngFor="let projet of projetsByBudget[typeBudget]">
+            {{ r.projetsMontant[projet] || 0 | number:'1.2-2' }}
+          </td>
+        </tr>
+        <tr class="total-row">
+  <td><strong>المجموع</strong></td>
+  <td *ngFor="let projet of projetsByBudget[typeBudget]">
+    <strong>{{ totauxParProjet[typeBudget][projet] | number:'1.2-2' }}</strong>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <!-- ===================================================== -->
+  <!-- Répartition des fonctionnements par type de budget -->
+  <!-- ===================================================== -->
+  <div class="investissement-par-type" *ngIf="etatRegion.fonctionnementByType?.length">
+<p> بالنسبة للاعتمادات الخاصة بنفقات التسيير، تم تفويض {{ etatRegion.fonctionnement | number:'1.2-2' }} درهم مقسم على الشكل التالي: </p>
+    <ul>
+      <li *ngFor="let item of etatRegion.fonctionnementByType">
+        {{ item.montant | number:'1.2-2' }} درهم من {{ item.typeBudget }}
+      </li>
+    </ul>
+  </div>
+
+<!-- ===================================================== -->
+<!-- 🔥 TABLEAU : تفاصيل استعمال الاعتمادات المفوضة (FONCTIONNEMENT) -->
+<!-- ===================================================== -->
+<div *ngIf="etatRegion.detailsFonctionnement?.length" class="table-section">
+  <h3>📊 تفاصيل استعمال الاعتمادات المفوضة لنفقات التسيير :</h3>
+  <table class="table table-bordered tableau-invest">
+    <thead>
+      <tr>
+        <th>الأضلع المالية</th>
+        <th *ngFor="let col of etatRegion.typeBudgetsFonctionnement">{{ col }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of etatRegion.detailsFonctionnement">
+        <td><strong>{{ row.label }}</strong></td>
+        <td *ngFor="let col of etatRegion.typeBudgetsFonctionnement">
+          {{ row[col] | number:'1.2-2' }}
+        </td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>المجموع</strong></td>
+        <td *ngFor="let col of etatRegion.typeBudgetsFonctionnement">
+          <strong>{{ rowTotalsFonctionnement[col] | number:'1.2-2' }}</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div>

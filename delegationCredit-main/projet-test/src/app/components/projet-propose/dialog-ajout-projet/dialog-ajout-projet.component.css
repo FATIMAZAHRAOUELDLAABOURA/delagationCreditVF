@@ -1,0 +1,94 @@
+/* Conteneur principal du contenu du dialog */
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Champs de formulaire */
+mat-form-field {
+  width: 100%;
+}
+
+/* Section des rubriques */
+h3 {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+/* Ligne de rubrique : champ + bouton supprimer */
+.rubrique-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+
+  mat-form-field {
+    flex: 1;
+  }
+
+  button {
+    margin-top: 0.5rem;
+  }
+}
+
+/* Bouton "Ajouter Rubrique" */
+button[color="primary"] {
+  margin-top: 0.5rem;
+}
+
+/* Boutons en bas du dialog */
+mat-dialog-actions {
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+
+  button {
+    min-width: 100px;
+  }
+}
+
+/* Améliore la lisibilité sur petit écran */
+@media (max-width: 600px) {
+  mat-dialog-content {
+    padding: 0.5rem;
+  }
+
+  .rubrique-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.rubrique-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}

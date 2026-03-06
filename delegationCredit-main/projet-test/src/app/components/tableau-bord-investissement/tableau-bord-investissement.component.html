@@ -1,0 +1,124 @@
+<div class="filters">
+  <label>Année :</label>
+  <select [(ngModel)]="selectedYear" (change)="loadData()">
+    <option [ngValue]="2025">2025</option>
+    <option [ngValue]="2026">2026</option>
+    <option [ngValue]="2027">2027</option>
+    <option [ngValue]="2028">2028</option>
+    <option [ngValue]="2029">2029</option>
+    <option [ngValue]="2030">2030</option>
+  </select>
+  <button class="btn btn-primary" (click)="exportExcelComplet()">
+  📥 Exporter tout le tableau de bord (Excel)
+</button>
+</div>
+
+<h3>Délégations de crédit</h3>
+<table class="table table-bordered pivot-table">
+  <thead>
+    <tr>
+      <th>Étiquettes de lignes</th>
+      <th *ngFor="let r of rubriques">
+        مجموع   {{ r }}
+      </th>
+      <th>Somme de total DC</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let row of pivotTable"
+        [class.total]="!row.source">
+
+      <td>
+        <strong *ngIf="!row.source">{{ row.region }}</strong>
+        <span *ngIf="row.source">&nbsp;&nbsp;{{ row.source }}</span>
+      </td>
+
+      <td *ngFor="let r of rubriques">
+        {{ row.values[r] ? (row.values[r] | number:'1.2-2') : '' }}
+      </td>
+
+      <td>
+        <strong>{{ row.total | number:'1.2-2' }}</strong>
+      </td>
+    </tr>
+  </tbody>
+
+</table>
+<h3>Engagements</h3>
+<table class="table table-bordered pivot-table">
+  <thead>
+    <tr>
+      <th>Étiquettes de lignes</th>
+      <th *ngFor="let r of rubriques">
+        مجموع {{ r }}
+      </th>
+      <th>Somme de total engagement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of pivotTableEngagement" [class.total]="!row.source">
+      <td>
+        <strong *ngIf="!row.source">{{ row.region }}</strong>
+        <span *ngIf="row.source">&nbsp;&nbsp;{{ row.source }}</span>
+      </td>
+      <td *ngFor="let r of rubriques">
+        {{ row.values[r] ? (row.values[r] | number:'1.2-2') : '' }}
+      </td>
+      <td><strong>{{ row.total | number:'1.2-2' }}</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Tableau combiné : Délégation de crédit / Engagement / Taux</h3>
+<table class="table table-bordered pivot-table">
+  <thead>
+    <tr>
+      <th>Région / Source</th>
+      <th>Délégations de crédit</th>
+      <th>Engagements</th>
+      <th>Taux d’engagement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of pivotTableAvecTaux" [class.total]="!row.source">
+      <td>
+        <strong *ngIf="!row.source">{{ row.region }}</strong>
+        <span *ngIf="row.source">&nbsp;&nbsp;{{ row.source }}</span>
+      </td>
+      <td>{{ row.totalDC | number:'1.2-2' }}</td>
+      <td>{{ row.totalEngagement | number:'1.2-2' }}</td>
+      <td>{{ row.tauxEngagement }}</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Tableau global par type de budget</h3>
+<table class="table table-bordered pivot-table">
+  <thead>
+    <tr>
+      <th>Étiquettes de lignes</th>
+      <th>Délégations de crédit</th>
+      <th>Engagements</th>
+      <th>Taux d’engagement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of pivotParSource">
+      <td>{{ row.source }}</td>
+      <td>{{ row.totalDC | number:'1.2-2' }}</td>
+      <td>{{ row.totalEngagement | number:'1.2-2' }}</td>
+      <td>{{ row.tauxEngagement }}</td>
+    </tr>
+    <tr *ngIf="totalGeneral">
+      <td><strong>{{ totalGeneral.source }}</strong></td>
+      <td><strong>{{ totalGeneral.totalDC | number:'1.2-2' }}</strong></td>
+      <td><strong>{{ totalGeneral.totalEngagement | number:'1.2-2' }}</strong></td>
+      <td><strong>{{ totalGeneral.tauxEngagement }}</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+

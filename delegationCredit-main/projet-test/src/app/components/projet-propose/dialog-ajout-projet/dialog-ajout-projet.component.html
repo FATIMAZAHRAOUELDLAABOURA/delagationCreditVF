@@ -1,0 +1,131 @@
+<h2 mat-dialog-title>{{ 'projet.title_creation' | translate }} </h2>
+<mat-dialog-content [formGroup]="demandeForm">
+  <!-- 🟦 Informations générales -->
+  <h3>{{ 'projet.generalInfo' | translate }}</h3>
+  <div class="info-grid">
+    <!-- Région -->
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'projet.region' | translate }}</mat-label>
+        <mat-select formControlName="region" (selectionChange)="onRegionChange()">
+            <mat-option [value]="item" *ngFor="let item of regionlist" >{{item}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+    <!-- Province -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'projet.province' | translate }}</mat-label>
+        <mat-select formControlName="province" >
+            <mat-option *ngFor="let item of filteredProvinces" [value]="item">{{item}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    <!-- Projet -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'projet.projet' | translate }}</mat-label>
+      <input matInput formControlName="projet" >
+    </mat-form-field>
+   <!-- Type de centre -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>{{ 'projet.typeCentre' | translate }}</mat-label>
+  <mat-select formControlName="typeCentre">
+    <mat-option *ngFor="let t of typeCentres" [value]="t.libelle">
+      {{ t.libelle }}
+    </mat-option>
+  </mat-select> 
+</mat-form-field>
+<!-- Type d'engagement -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>{{ 'projet.typeEngagement' | translate }}</mat-label>
+  <mat-select formControlName="typeEngagement">
+    <mat-option *ngFor="let t of typeEngagements" [value]="t.libelle">
+      {{ t.libelle }}
+    </mat-option>
+  </mat-select> 
+</mat-form-field>
+  <!-- 🟧 حالة تقدم الإنجاز -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>حالة تقدم الإنجاز</mat-label>
+      <input matInput formControlName="etatAvancement">
+    </mat-form-field>
+    <!-- 🟧 مرجع الاتفاقية -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>مرجع الاتفاقية</mat-label>
+      <input matInput formControlName="referenceConvention">
+    </mat-form-field>
+    <!-- 🟧 الوضعية العقارية -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>الوضعية العقارية</mat-label>
+      <input matInput formControlName="situationImmobiliere">
+    </mat-form-field>
+    <!-- 🟧 العنوان -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>العنوان</mat-label>
+      <input matInput formControlName="adresse">
+    </mat-form-field>
+    <!-- 🟧 حضري / قروي -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>المجال الترابي</mat-label>
+      <mat-select formControlName="zone">
+        <mat-option value="حضري">حضري</mat-option>
+        <mat-option value="قروي">قروي</mat-option>
+      </mat-select>
+    </mat-form-field>
+     <!-- 🟩 Commentaire -->
+<div class="form-group" style="width: 100%;">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'projet.commentaire' | translate }}</mat-label>
+    <textarea matInput formControlName="commentaire"></textarea>
+  </mat-form-field>
+</div>
+  </div>
+  <mat-divider></mat-divider>
+<h3>{{ 'MASSARIF_ISTIMAR' | translate }}</h3>
+<div formArrayName="rubriquesInvestissement">
+  <div *ngFor="let r of rubriquesInvestissement.controls; let i = index" [formGroupName]="i" class="rubrique-row">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'rubriquesFinancieres.nomRubrique' | translate }}</mat-label>
+     <mat-select formControlName="nomRubrique">
+        <mat-option *ngFor="let type of rubriqueInvestissementTypes" [value]="type">
+          {{ type }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'rubriquesFinancieres.montant' | translate }}</mat-label>
+      <input matInput type="number" formControlName="montantPropose">
+    </mat-form-field>
+    <button mat-icon-button color="warn" (click)="removeRubriqueInvestissement(i)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</div>
+<button mat-raised-button color="accent" (click)="addRubriqueInvestissement()">+  {{ 'rubriquesFinancieres.add' | translate }}</button>
+<h3>{{ 'MASSARIF_TASSIR' | translate }}</h3>
+<div formArrayName="rubriquesFonctionnement">
+  <div *ngFor="let r of rubriquesFonctionnement.controls; let i = index" [formGroupName]="i" class="rubrique-row">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'rubriquesFinancieres.nomRubrique' | translate }}</mat-label>
+       <mat-select formControlName="nomRubrique">
+        <mat-option *ngFor="let type of rubriqueFonctionnementTypes" [value]="type">
+          {{ type }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'rubriquesFinancieres.montant' | translate }}</mat-label>
+      <input matInput type="number" formControlName="montantPropose">
+    </mat-form-field>
+    <button mat-icon-button color="warn" (click)="removeRubriqueFonctionnement(i)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</div>
+<button mat-raised-button color="primary" (click)="addRubriqueFonctionnement()">+  {{ 'rubriquesFinancieres.add' | translate }}</button>
+<hr>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">{{ 'buttons.annuler' | translate }}</button>
+  <button mat-raised-button color="accent" (click)="onSubmit()" [disabled]="demandeForm.invalid">
+    {{ 'buttons.enregistrer' | translate }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,39 @@
+<mat-card class="form-card">
+    <h2>{{ 'REGISTER.TITLE' | translate }}</h2>
+    <form [formGroup]="userform" (ngSubmit)="onRegister()" class="register-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'REGISTER.EMAIL' | translate }}</mat-label>
+        <input matInput formControlName="email" name="email" required>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'REGISTER.PASSWORD' | translate }}</mat-label>
+        <input matInput type="password" formControlName="password" name="password" >
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'REGISTER.ROLE' | translate }}</mat-label>
+        <mat-select formControlName="role" name="role" required>
+          <mat-option value="ADMIN">{{ 'roles.ADMIN' | translate }}</mat-option>
+          <mat-option value="DIRECTEUR">{{ 'roles.DIRECTEUR' | translate }}</mat-option>
+          <mat-option value="CENTRALE">{{ 'roles.CENTRALE' | translate }}</mat-option>
+          <mat-option value="COORDINATEUR">{{ 'roles.COORDINATEUR' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{'projet.region' | translate}}</mat-label>
+        <mat-select formControlName="region" (selectionChange)="onRegionChange()">
+            <mat-option [value]="item" *ngFor="let item of regionlist" >{{item}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{'projet.province' | translate}}</mat-label>
+        <mat-select formControlName="province" >
+            <mat-option *ngFor="let item of filteredProvinces" [value]="item">{{item}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-raised-button color="primary" class="submit-btn">{{ 'REGISTER.SUBMIT' | translate }}</button>
+    </form>
+  </mat-card>
+  

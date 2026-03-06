@@ -1,0 +1,263 @@
+{
+  "DASHBOARD": "الصفحة الرئيسية",
+  "Projetsproposes":" المشاريع المقترحة",
+  "Gestionutilisateur": "إدارة المستخدمين",
+  "MASSARIF_ISTIMAR": "مصاريف الاستثمار",
+  "MASSARIF_TASSIR": "مصاريف التسيير",
+  "COMITE_CENTRAL":"اللجنة المركزية",
+  "AVIS":"ابداء الرأي",
+  "delegation_of_funds": "تفويض الاعتماد",
+  "track_delegation_of_funds": "تتبع تفويض الاعتماد",
+  "propose_and_track_projects": "اقتراح وتتبع المشاريع",
+  "track_projects": "تتبع المشاريع",
+  "detailsSuivi":  "تفاصيل التتبع",
+  "parametrage":"الإعدادات العامة",
+  "LIST_USERS":"لائحة المستعملين",
+  "noteDelegation": "مذكرة تفويض الاعتمادات",
+  "tableaubord": "لوحة القيادة",
+  
+  "PAGINATOR": {
+    "ITEMS_PER_PAGE": "عدد العناصر لكل صفحة:",
+    "NEXT_PAGE": "الصفحة التالية",
+    "PREVIOUS_PAGE": "الصفحة السابقة",
+    "FIRST_PAGE": "الصفحة الأولى",
+    "LAST_PAGE": "الصفحة الأخيرة",
+    "RANGE": "{{start}} - {{end}} من {{length}}"
+  },
+    "general":{
+        "action": "الإجراءات",
+        "recherche":"بحث",
+        "logout":"خروج",
+        "retour":"رجوع",
+        "confirmationSoumission":"هل تريد حقًا تقديم هذا الطلب؟",
+        "libelle": "التسمية",
+        "Qconfirmation":"هل أنت متأكد أنك تريد الحذف",
+        "confirmationSupp":"تأكيد الحذف",
+        "suivi":"تتبع"
+    },
+    "buttons":{
+        "ajouter":"إضافة",
+        "ajouteretatfinanciere":" إضافة الحالة المالية ",
+        "enregistrer":"حفظ",
+        "annuler":"إلغاء",
+        "editer":"تعديل",
+        "details":"التفاصيل",
+        "login":"دخول الآن",
+        "newUser":"إضافة مستخدم",
+        "confirmation":"تأكيد",
+        "delete":"حدف",
+        "envoyer":"ارسال",
+        "telecharger":"تصدير",
+        "imprimer":"طبع",
+        "accueil":"الصفحة الرئيسية",
+        "deconnecter":"تسجيل الخروج",
+        "genererPdf" : "تحميل ملف PDF",
+        "generer":"تحميل",
+        "fermer": "إغلاق",
+        "imprimer_recu": "طباعة الوصل"
+    },
+    "regions": { 
+        "tanger":"طنجة تطوان الحسيمة",
+        "oriental":"الشرق",
+        "fes":"فاس مكناس",
+        "rabat":"الرباط سلا القنيطرة",
+        "benimellal":"بني ملال خنيفرة",
+        "casa":"الدار البيضاء سطات",
+        "marrakech":"مراكش آسفي",
+        "draa":"درعة تافيلالت",
+        "souss":"سوس ماسة",
+        "guelmim":"كلميم واد نون",
+        "laayoune":"العيون الساقية الحمراء",
+        "dakhla":"الداخلة وادي الذهب"
+    },
+    "tangerProvinces":{
+        "tangerAssilah":"طنجة",
+        "mdiqFnideq":"المضيق-الفنيدق",
+        "tetouan":"تطوان",
+        "fahsAnjra":"الفحص أنجرة",
+        "larache":"العرائش",
+        "hoceïma":"الحسيمة",
+        "chefchaouen":"شفشاون",
+        "ouezzane":"وزان"
+    },
+    "orientalProvinces":{
+        "oujda":"وجدة",
+        "nador":"الناظور",
+        "driouch":"الدريوش",
+        "jerada":"جرادة",
+        "berkane":"بركان",
+        "taourirt":"تاوريرت",
+        "guercif":"كرسيف",
+        "figuig":"فكيك"
+    },
+    "fesProvinces":{
+        "fes":"فاس",
+        "meknes":"مكناس",
+        "taza":"تازة",
+        "hajeb":"الحاجب",
+        "ifrane":"إفران",
+        "moulayYaacoub":"مولاي يعقوب",
+        "sefrou":"صفرو",
+        "boulemane":"بولمان",
+        "taounate":"تاونات"
+    },
+    "rabatProvinces":{
+        "rabat":"الرباط",
+        "kenitra":"القنيطرة",
+        "khemisset":"الخميسات",
+        "sidiKacem":"سيدي قاسم",
+        "temara":"الصخيرات تمارة",
+        "sidiSlimane":"سيدي سليمان",
+        "sale":"سلا"
+    },
+    "benimellalProvinces":{
+        "beniMellal":"بني ملال",
+        "azilal":"أزيلال",
+        "fquihBenSalah":"الفقيه بن صالح",
+        "khenifra":"خنيفرة",
+        "khouribga":"خريبكة"
+    }
+    ,
+    "casaProvinces":{
+        "casablancaAnfa":"الدار البيضاء آنفا",
+        "mersultan":" الفداء مرس السلطان",
+        "ainSbaa":"عين السبع",
+        "hayhassani":"الحي الحسني",
+        "ainchok":"عين الشق",
+        "sidiBarnouci":"سيدي البرنوصي",
+        "benMsik":"ابن امسيك",
+        "moulayRchid":"مولاي رشيد",
+        "mohammedia":"المحمدية",
+        "jadida":"الجديدة",
+        "nouaceur":"النواصر",
+        "mediouna":"مديونة",
+        "benslimane":"إبنسليمان",
+        "berrechid":"برشيد",
+        "settat":"سطات",
+        "sidiBennour":"سيدي بنور"
+    }
+    ,
+    "marrakechProvinces":{
+        "marrakech":"مراكش",
+        "chichaoua":"شيشاوة",
+        "haouz":"الحوز",
+        "kelaaSraghna":"قلعة السراغنة",
+        "essaouira":"الصويرة",
+        "rehamna":"الرحامنة",
+        "safi":"أسفي",
+        "youssoufia":"اليوسفية"
+    },
+    "draaProvinces":{
+        "errachidia":"الرشيدية",
+        "ouarzazate":"ورزازات",
+        "midelt":"ميدلت",
+        "tinghir":"تنغير",
+        "zagora":"زاكورة"
+    
+    },
+    "soussProvinces":{
+        "agadirIdaOutanane":"أكادير إدا وتنان",
+        "inezganeAitMelloul":"أنزكان - آيت ملول",
+        "haouz":"الحوز",
+        "kelaaSraghna":"قلعة السراغنة",
+        "chtoukaAitBaha":"شتوكة آيت باها",
+        "Taroudant":"تارودانت",
+        "tiznit":"تيزنيت",
+        "tata":"طاطا"
+    },
+    "guelmimProvinces":{
+        "guelmim":"كلميم",
+        "assaZag":"اسا الزاك",
+        "tanTan":"طانطان",
+        "sidiIfni":"سيدي إيفني"
+    }
+    ,
+    "laayouneProvinces":{
+        "laâyoune":"العيون",
+        "boujdour":"بوجدور",
+        "tarfaya":"طرفاية",
+        "essemara":"سمارة"
+    },
+    "dakhlaProvinces":{
+        "ouedEdDahab":"وادي الذهب",
+        "aousserd":"أوسرد"
+    },
+    "messages":{
+      "bienEnregistrer":"لقد تم الحفظ بنجاح",
+      "bienModifier":"لقد تم التحيين بنجاح",
+      "bienSupprimer":"لقد تم الحذف بنجاح",
+      "contacterAdmin": "يرجى الاتصال بالمسؤول",
+      "inactiveUser": " مستخدم غير نشط",
+      "informationIncorrect": "المعلومات غير صحيح",
+      "informationValid":"الرجاء إدخال بيانات صحيحة",
+      "access":"يرجى الاتصال بالمسؤول لتمكين الولوج",
+      "updateSuccess":"تم التحديث بنجاح",
+      "no_results": "لا توجد نتائج متاحة.",
+      "no_etatfinanciere": "لا توجد حالة مالية متاحة.",
+      "numeroLicence": "رقم الرخصة مطلوب",
+      "etat": "تصنيف الحالة مطلوب"  
+    },
+  "LOGIN": {
+    "TITLE": "قم بتسجيل الدخول",
+    "BIENVENUE": "مرحباً بكم!",
+    "TITLEapp": "منصة تتبع تفويض الاعتمادات ",
+    "EMAIL": "البريد الإلكتروني",
+    "PASSWORD": "كلمة المرور",
+    "SUBMIT": "تسجيل الدخول",
+    "REGISTER": "إنشاء حساب",
+    "FORGOT_PASSWORD": "هل نسيت كلمة المرور؟",
+    "ERROR": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+  },
+  "REGISTER": {
+    "TITLE": "إنشاء حساب",
+    "ID":"الرمز",
+    "EMAIL": "البريد الإلكتروني",
+    "PASSWORD": "كلمة المرور",
+    "ROLE": "الدور",
+    "REGION": "الجهة",
+    "PROVINCE": "الإقليم",
+    "ETABLISSEMENT": "المؤسسة",
+    "SUBMIT": "تسجيل",
+    "ALREADY_ACCOUNT": "هل لديك حساب بالفعل؟",
+    "LOGIN": "تسجيل الدخول"
+  },
+  "projet":{
+    "title_creation": "إنشاء مشروع",
+    "title_listeProjets": "لائحة المشاريع المقترحة",
+    "generalInfo": "معلومات عامة",
+    "id": "الرمز",
+    "annee": "السنة",
+    "region": "الجهة",
+    "province": "الإقليم",
+    "projet": "اسم المشروع",
+    "typeCentre": "نوع المركز",
+    "typeEngagement": "نوع الالتزام",
+    "commentaire": "ملاحظات",
+    "typeBudget": "نوع الميزانية",
+    "refDemande": "مرجع الطلب",
+    "etatAvancement": "حالة تقدم الإنجاز",
+    "referenceConvention": "مرجع الاتفاقية",
+    "situationImmobiliere": "الوضعية العقارية",
+    "adresse": "العنوان",
+    "zone": "المجال الترابي",
+    "decision":"القرار"
+  },
+   "rubriquesFinancieres": {
+    "title": "الاضلع المالية",
+    "nomRubrique": "الضلع المالي",
+    "montant": "المبلغ",
+    "add": "إضافة ضلع مالي",
+    "refMarche": "مرجع الصفقة",
+    "engagementFinancier": "الالتزام المالي",
+    "montantPropose":"المبلغ المقترح",
+    "montantDelegue":"المبلغ المفوض",
+    "typeBudget":"نوع الميزانية"
+  },
+  "roles": {
+    "ADMIN": "مسؤول",
+    "DIRECTEUR":"مدير",
+    "CENTRALE":"المركزية",
+    "COORDINATEUR": "منسق",
+    "DELEGEE": "مندوب"
+  }
+  }

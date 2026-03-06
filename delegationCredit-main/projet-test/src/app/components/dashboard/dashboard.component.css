@@ -1,0 +1,16 @@
+.home-container {
+  width: 100%;
+  padding-top: 10px;       /* espace en haut si besoin */
+}
+
+.home-image {
+  display: block;         /* obligatoire pour margin auto */
+  margin-left: auto;
+  margin-right: auto;     /* centre horizontalement */
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+
+

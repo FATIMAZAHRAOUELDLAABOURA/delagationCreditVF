@@ -1,0 +1,118 @@
+<div class="parametrage-container">
+
+  <h2 class="title">{{ 'parametrage' | translate }}</h2>
+
+  <mat-tab-group class="custom-tabs">
+
+    <!-- ==================== TYPE BUDGET ==================== -->
+    <mat-tab [label]="'projet.typeBudget' | translate">
+      <div class="settings-card">
+
+        <div class="add-row">
+          <mat-form-field appearance="outline">
+            <input matInput [placeholder]="'projet.typeBudget' | translate" [(ngModel)]="newBudget">
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="addBudget()">
+             + {{ 'buttons.ajouter' | translate }}
+          </button>
+        </div>
+
+        <table mat-table [dataSource]="typeBudgets">
+          <ng-container matColumnDef="libelle">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.libelle' | translate }} </th>
+            <td mat-cell *matCellDef="let e"> {{e.libelle}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.action' | translate }} </th>
+            <td mat-cell *matCellDef="let e">
+              <button mat-icon-button color="warn" (click)="deleteBudget(e.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+      </div>
+    </mat-tab>
+
+    <!-- ==================== TYPE CENTRE ==================== -->
+    <mat-tab [label]="'projet.typeCentre' | translate">
+      <div class="settings-card">
+
+        <div class="add-row">
+          <mat-form-field appearance="outline">
+            <input matInput [placeholder]="'projet.typeCentre' | translate" [(ngModel)]="newCentre">
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="addCentre()">
+             + {{ 'buttons.ajouter' | translate }}
+          </button>
+        </div>
+
+        <table mat-table [dataSource]="typeCentres">
+          <ng-container matColumnDef="libelle">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.libelle' | translate }} </th>
+            <td mat-cell *matCellDef="let c"> {{c.libelle}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.action' | translate }} </th>
+            <td mat-cell *matCellDef="let c">
+              <button mat-icon-button color="warn" (click)="deleteCentre(c.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+      </div>
+    </mat-tab>
+
+    <!-- ==================== TYPE ENGAGEMENT ==================== -->
+    <mat-tab [label]="'projet.typeEngagement' | translate">
+      <div class="settings-card">
+      
+        <div class="add-row">
+          <mat-form-field appearance="outline">
+            <input matInput [placeholder]="'projet.typeEngagement' | translate" [(ngModel)]="newEngagement">
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="addEngagement()">
+             + {{ 'buttons.ajouter' | translate }}
+          </button>
+        </div>
+
+        <table mat-table [dataSource]="typeEngagements">
+          <ng-container matColumnDef="libelle">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.libelle' | translate }} </th>
+            <td mat-cell *matCellDef="let e"> {{e.libelle}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.action' | translate }} </th>
+            <td mat-cell *matCellDef="let e">
+              <button mat-icon-button color="warn" (click)="deleteEngagement(e.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>
+

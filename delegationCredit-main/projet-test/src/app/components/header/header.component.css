@@ -1,0 +1,113 @@
+.head {
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  width: calc(100% - 5rem);
+  margin-left: 5rem;
+  background: #f4f7fa;
+  padding: 0.5rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.head-trimmed { width: calc(100% - 16.5625rem); margin-left: 16.5625rem; }
+.head-md-screen { width: calc(100% - 5rem); margin-left: 5rem; }
+
+.head-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 80px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 0.75rem 1.5rem;
+}
+
+.head-content-left,
+.head-content-right { display: flex; align-items: center; }
+.head-content-left { gap: 12px; }
+
+.logo { height: 60px; width: auto; object-fit: contain; }
+.title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+.vertical-separator {
+  width: 2px; height: 40px; background-color: #ccc; margin: 0 16px;
+}
+
+.head-menu { display: flex; align-items: center; gap: 1rem; }
+
+.head-menu-item-btn {
+  font-size: 20px; height: 42px; width: 42px;
+  border: none; border-radius: 50%; background: transparent; cursor: pointer;
+  transition: color 0.2s;
+}
+.head-menu-item-btn:hover { color: #699dfa; }
+
+.user-menu-container { position: relative; }
+.avatar-wrapper { cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
+.status-indicator {
+  position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%;
+  background-color: #4caf50; animation: pulse 1.5s infinite;
+}
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 48px;
+  min-width: 180px;
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: right;
+  z-index: 1000;
+
+  /* Correction pour rester visible dans la page */
+  left: 0;           /* Toujours aligné au bouton */
+  right: auto;         /* Reset gauche */
+  max-width: calc(100vw - 1rem); /* Empêche débordement écran */
+  overflow: hidden;
+}
+
+/* Pour RTL */
+[dir="rtl"] .dropdown-menu {
+  left: auto;         /* Reset gauche */
+  right: 0;           /* Toujours collé au bouton */
+  text-align: right;
+  max-width: calc(100vw - 1rem); /* Empêche débordement écran */
+}
+
+/* Si dropdown dépasse encore, on peut utiliser media queries */
+@media (max-width: 400px) {
+  .dropdown-menu {
+    right: 0;
+    left: 0;
+    width: calc(100% - 1rem); /* Pleine largeur si très petit écran */
+  }
+}
+
+.dropdown-menu .welcome-text { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; }
+.logout-btn {
+  width: 100%; background-color: #e53935; color: #fff; border: none;
+  padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
+}
+.logout-btn:hover { background-color: #c62828; }
+
+/* RTL support */
+[dir="rtl"] .head { margin-left: 0; margin-right: 5rem; width: calc(100% - 5rem); }
+[dir="rtl"] .head-trimmed { margin-left: 0; margin-right: 16.5625rem; width: calc(100% - 16.5625rem); }
+[dir="rtl"] .head-md-screen { margin-left: 0; margin-right: 5rem; width: calc(100% - 5rem); }
+
+[dir="rtl"] .head-content-left { order: 2; }
+[dir="rtl"] .head-content-right { order: 1; }
+
+/* Pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}

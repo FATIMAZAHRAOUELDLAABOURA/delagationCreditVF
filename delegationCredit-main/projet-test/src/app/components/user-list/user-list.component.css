@@ -1,0 +1,122 @@
+.table-container {
+    max-width: 1300px; 
+    overflow-x: auto; 
+    
+  }
+
+  /* === Titre === */
+mat-card-title {
+  font-size: 1.6em;
+  font-weight: 600;
+  color: #00695c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+  
+  .button {
+    margin: 2px;
+  }
+  th{
+      
+      color: rgb(6, 4, 4);
+      max-width: 40px; 
+  }
+  .mat-50{
+      width: 31%;
+      margin: 2%;
+  }
+  .mat-60{
+      width: 100%;
+      margin: 1%;
+  }
+  .page {
+      color: white;
+      padding: 0 1rem;
+      background: #f1f5f9;
+      &__box {
+        min-height: 120px;
+        background: #1e293b;
+        margin: 0 -1rem;
+        font-size: 36px;
+      }
+      &__content {
+        min-height: calc(100vh - 178px);
+        border-radius: 10px;
+        margin-top: -2rem;
+        background: white;
+        color: black;
+        font-size: 2rem;
+        &-data {
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+      }
+    }
+    button{
+      margin: 2%;
+  }
+  .button-container {
+    display: flex;
+    margin-left:60%;       
+    margin-right:60%;        
+    justify-content: space-between; 
+    align-items: center;    
+  }
+  
+  .blue-icon {
+    color: blue;
+  }
+
+  .material-icons{
+    margin-left: 8px; 
+  }
+  .green-button {
+    max-width:200px; padding: 28px;
+    background-color: #4CAF50; 
+    color: white;
+  }
+  .green-button:hover {
+    background-color: #45a049; 
+  }
+  .spacer {
+    flex: 1 1 auto;
+  }
+  mat-form-field {
+    width: 100%;
+  }
+  button mat-icon {
+    margin-right: 8px;
+  }
+  .custom-width {
+    width: 160px; 
+    height: 70px;
+  }
+  .example-form-fields {
+    display: flex;
+    align-items: flex-start;
+    margin: 1%;
+  }
+
+  #toast-container > div {
+    opacity: 1 !important;
+    z-index: 99999 !important;
+  }
+
+  .mat-paginator-spacing {
+    margin-top: 30px;
+  }
+  
+    /* Champ de recherche */
+    .search-form {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin: 10px 0;
+    
+      mat-form-field {
+        width: 300px;
+        margin-right: 16px;
+      }
+    }

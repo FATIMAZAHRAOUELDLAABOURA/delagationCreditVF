@@ -1,0 +1,178 @@
+<mat-sidenav-container class="sidenav-root">
+  <mat-sidenav #detailsSidenav position="end" mode="over" class="details-sidebar">
+    <div class="details-header">
+      <h2>🔎 {{ 'detailsSuivi' | translate }}</h2>
+      <button mat-icon-button (click)="closeDetails()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="detail-section" *ngIf="selectedSuivi">
+      <p><strong>{{ 'projet.region' | translate }} :</strong> {{ selectedSuivi.region }}</p>
+      <p><strong>{{ 'projet.province' | translate }} :</strong> {{ selectedSuivi.province }}</p>
+      <p><strong>{{ 'projet.projet' | translate }} :</strong> {{ selectedSuivi.projet }}</p>
+      <p><strong> {{ 'projet.typeCentre' | translate }} :</strong> {{ selectedSuivi.typeCentre }}</p>
+      <p><strong> {{ 'projet.typeEngagement' | translate }} :</strong> {{ selectedSuivi.typeEngagement }}</p>
+      <p><strong> {{ 'projet.etatAvancement' | translate }} :</strong> {{ selectedSuivi.etatAvancement }}</p>
+      <p><strong> {{ 'projet.referenceConvention' | translate }} :</strong> {{ selectedSuivi.referenceConvention }}</p>
+      <p><strong> {{ 'projet.situationImmobiliere' | translate }} :</strong> {{ selectedSuivi.situationImmobiliere }}</p>
+      <p><strong> {{ 'projet.adresse' | translate }} :</strong> {{ selectedSuivi.adresse }}</p>
+      <p><strong> {{ 'projet.zone' | translate }} :</strong> {{ selectedSuivi.zone }}</p>
+      <p><strong> {{ 'projet.commentaire' | translate }} :</strong> {{ selectedSuivi.commentaire }}</p>
+      <mat-divider></mat-divider>
+      <!-- Investissement -->
+      <h3 style="margin-top:20px">🏗️  {{ 'MASSARIF_ISTIMAR' | translate }}</h3>
+      <table mat-table [dataSource]="selectedSuivi.rubriquesInvestissement" class="mat-elevation-z2" *ngIf="selectedSuivi.rubriquesInvestissement.length > 0; else noInv">
+        <!-- Nom -->
+        <ng-container matColumnDef="nomRubrique">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.nomRubrique' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.nomRubrique }} </td>
+        </ng-container>
+        <!-- Montant Proposé -->
+        <ng-container matColumnDef="montantPropose">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.montantPropose' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.montantPropose | number:'1.2-2' }} </td>
+        </ng-container>
+        <!-- Montant Délégué -->
+        <ng-container matColumnDef="montantDelegue">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.montantDelegue' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.montantDelegue | number:'1.2-2' }} </td>
+        </ng-container>
+        <!-- Type Budget -->
+        <ng-container matColumnDef="typeBudget">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.typeBudget' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.typeBudget }} </td>
+        </ng-container>
+        <!-- Réf Marché -->
+        <ng-container matColumnDef="refMarche">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.refMarche' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.refMarche }} </td>
+        </ng-container>
+        <!-- Engagement Financier -->
+        <ng-container matColumnDef="engagementFinancier">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.engagementFinancier' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.engagementFinancier | number:'1.2-2' }} </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['nomRubrique','montantPropose','montantDelegue','typeBudget','refMarche','engagementFinancier']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['nomRubrique','montantPropose','montantDelegue','typeBudget','refMarche','engagementFinancier'];"></tr>
+      </table>
+      <ng-template #noInv>
+        <p class="no-rubrique">❌لا توجد</p>
+      </ng-template>
+            <!-- Fonctionnement -->
+      <h3>💰  {{ 'MASSARIF_TASSIR' | translate }}</h3>
+      <table mat-table [dataSource]="selectedSuivi.rubriquesFonctionnement" class="mat-elevation-z2" *ngIf="selectedSuivi.rubriquesFonctionnement.length > 0; else noFunc">
+        <!-- Nom -->
+        <ng-container matColumnDef="nomRubrique">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.nomRubrique' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.nomRubrique }} </td>
+        </ng-container>
+        <!-- Montant Proposé -->
+        <ng-container matColumnDef="montantPropose">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.montantPropose' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.montantPropose | number:'1.2-2' }} </td>
+        </ng-container>
+        <!-- Montant Délégué -->
+        <ng-container matColumnDef="montantDelegue">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.montantDelegue' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.montantDelegue | number:'1.2-2' }} </td>
+        </ng-container>
+        <!-- Type Budget -->
+        <ng-container matColumnDef="typeBudget">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.typeBudget' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.typeBudget }} </td>
+        </ng-container>
+        <!-- Réf Marché -->
+        <ng-container matColumnDef="refMarche">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.refMarche' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.refMarche }} </td>
+        </ng-container>
+        <!-- Engagement Financier -->
+        <ng-container matColumnDef="engagementFinancier">
+          <th mat-header-cell *matHeaderCellDef> {{ 'rubriquesFinancieres.engagementFinancier' | translate }} </th>
+          <td mat-cell *matCellDef="let r"> {{ r.engagementFinancier | number:'1.2-2' }} </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['nomRubrique','montantPropose','montantDelegue','typeBudget','refMarche','engagementFinancier']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['nomRubrique','montantPropose','montantDelegue','typeBudget','refMarche','engagementFinancier'];"></tr>
+      </table>
+      <ng-template #noFunc>
+        <p class="no-rubrique">❌لا توجد</p>
+      </ng-template>
+    </div>
+  </mat-sidenav>
+  <!-- MAIN CONTENT -->
+  <mat-sidenav-content>
+    <mat-card class="projet-card">
+      <mat-card-header>
+        <mat-card-title>📋 {{'track_projects' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <div class="header">
+        <form [formGroup]="searchForm" class="search-form">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'general.recherche' | translate }}</mat-label>
+            <input matInput formControlName="searchText" />
+          </mat-form-field>
+        </form>
+        <div class="actions-right">
+          <button mat-raised-button color="accent" (click)="generateExcel()">
+            <mat-icon>download</mat-icon>
+            تحميل تتبع المشاريع
+          </button>
+           <button mat-raised-button color="accent" (click)="generateExcelDecisionPropose()">
+            <mat-icon>download</mat-icon>
+            قرارات اللجنة
+          </button>
+          
+        </div>
+      </div>
+      <mat-card-content>
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+          <ng-container matColumnDef="idDemande">
+            <th mat-header-cell *matHeaderCellDef>  {{ 'projet.id' | translate }} </th>
+            <td mat-cell *matCellDef="let d"> {{ d.idDemande }} </td>
+          </ng-container>
+          <!-- Annee -->
+            <ng-container matColumnDef="annee">
+              <th mat-header-cell *matHeaderCellDef>{{ 'projet.annee' | translate }}</th>
+              <td mat-cell *matCellDef="let d">{{ d.annee }}</td>
+            </ng-container>
+          <ng-container matColumnDef="region">
+            <th mat-header-cell *matHeaderCellDef> {{ 'projet.region' | translate }} </th>
+            <td mat-cell *matCellDef="let d"> {{ d.region }} </td>
+          </ng-container>
+          <ng-container matColumnDef="province">
+            <th mat-header-cell *matHeaderCellDef> {{ 'projet.province' | translate }} </th>
+            <td mat-cell *matCellDef="let d"> {{ d.province }} </td>
+          </ng-container>
+          <ng-container matColumnDef="projet">
+            <th mat-header-cell *matHeaderCellDef> {{ 'projet.projet' | translate }} </th>
+            <td mat-cell *matCellDef="let d"> {{ d.projet }} </td>
+          </ng-container>
+          <ng-container matColumnDef="typeCentre">
+              <th mat-header-cell *matHeaderCellDef>{{ 'projet.typeCentre' | translate }}</th>
+              <td mat-cell *matCellDef="let d">{{ d.typeCentre }}</td>
+          </ng-container>
+          <ng-container matColumnDef="typeEngagement">
+              <th mat-header-cell *matHeaderCellDef>{{ 'projet.typeEngagement' | translate }}</th>
+              <td mat-cell *matCellDef="let d">{{ d.typeEngagement }}</td>
+          </ng-container>
+          <ng-container matColumnDef="commentaire">
+              <th mat-header-cell *matHeaderCellDef>{{ 'projet.commentaire' | translate }}</th>
+              <td mat-cell *matCellDef="let d">{{ d.commentaire }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> {{ 'general.action' | translate }} </th>
+            <td mat-cell *matCellDef="let d">
+              <button mat-icon-button color="primary" (click)="openDetails(d)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,121 @@
+/* 🌐 Direction RTL */
+:host {
+  direction: rtl;
+  font-family: "Tajawal", sans-serif;
+}
+
+/* 🔵 Titre principal */
+.title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #1a237e;
+}
+
+/* 🟥 Sous-titres */
+h3 {
+  font-size: 20px;
+  margin: 20px 0 15px;
+  font-weight: bold;
+  color: #37474f;
+}
+
+/* 🟩 CARTES DES RUBRIQUES */
+.rubrique-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 15px;
+  transition: all 0.2s ease-in-out;
+  border-inline-end: 5px solid #4caf50; /* par défaut fonctionnement */
+}
+
+/* 🟦 Coloration spéciale pour INVESTISSEMENT */
+.invest-card {
+  border-inline-end: 5px solid #1976d2;
+  background-color: #f0f8ff; /* bleu clair pour investissement */
+}
+
+/* Effet hover */
+.rubrique-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 5px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* 📝 Texte dans la card */
+.rubrique-card p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #424242;
+}
+
+/* 🟢 Espacement des inputs */
+mat-form-field {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* 🔘 Boutons */
+button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  .rubrique-card {
+    padding: 14px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}
+
+/* 🟢 Styles du popup */
+.suivi-dialog-container {
+  width: 100%;
+  max-height: 80vh; /* hauteur max du popup */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* contenu scrollable */
+}
+
+.suivi-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid #ccc;
+  flex-shrink: 0;
+}
+
+.suivi-dialog-content {
+  padding: 16px;
+  flex-grow: 1;
+}
+
+.suivi-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  gap: 10px;
+}
+.date-card {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}

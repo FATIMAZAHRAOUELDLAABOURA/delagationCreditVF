@@ -1,0 +1,209 @@
+<!--<h2 mat-dialog-title>🧾تفويض الاعتمادات المالية </h2>
+<mat-dialog-content [formGroup]="formCentral" class="dialog-content">
+<div class="global-type-budget">
+  <mat-form-field appearance="outline" class="half-width">
+    <mat-label>نوع الميزانية الخاص بالمشروع</mat-label>
+    <mat-select formControlName="typeBudgetGlobal">
+      <mat-option *ngFor="let t of typeBudgets" [value]="t.libelle">
+        {{ t.libelle }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+<mat-form-field appearance="outline" class="half-width">
+  <mat-label>🗓️ تاريخ تفويض الاعتماد</mat-label>
+  <input matInput type="date" formControlName="dateDelegation">
+</mat-form-field>
+</div>
+<mat-divider></mat-divider>
+ 🟦 Rubriques d’investissement 
+  <h3>{{ 'MASSARIF_ISTIMAR' | translate }}</h3>
+  <table class="rubrique-table">
+    <thead>
+      <tr>
+        <th>{{ 'rubriquesFinancieres.nomRubrique' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantPropose' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantDelegue' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.typeBudget' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="rubriquesInvestissement">
+      <tr *ngFor="let r of rubriquesInvestissement.controls; let i = index" [formGroupName]="i">
+        <td>{{ r.get('nomRubrique')?.value }}</td>
+        <td>{{ r.get('montantPropose')?.value }}</td>
+        <td><input matInput type="number" formControlName="montantDelegue"></td>
+        <td>
+          <mat-select formControlName="typeBudget">
+            <mat-option *ngFor="let t of typeBudgets" [value]="t.libelle">
+              {{ t.libelle }}
+            </mat-option>
+          </mat-select>  
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="rubriquesInvestissement.length === 0">لا توجد </p>
+  <mat-divider></mat-divider>
+  <h3>{{ 'MASSARIF_TASSIR' | translate }}</h3>
+  <table class="rubrique-table">
+    <thead>
+      <tr>
+        <th> {{ 'rubriquesFinancieres.nomRubrique' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantPropose' | translate }}</th>
+        <th> {{ 'rubriquesFinancieres.montantDelegue' | translate }}</th>
+        <th> {{ 'rubriquesFinancieres.typeBudget' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="rubriquesFonctionnement">
+      <tr *ngFor="let r of rubriquesFonctionnement.controls; let i = index" [formGroupName]="i">
+        <td>{{ r.get('nomRubrique')?.value }}</td>
+        <td>{{ r.get('montantPropose')?.value }}</td>
+        <td><input matInput type="number" formControlName="montantDelegue"></td>
+        <td>
+           <mat-select formControlName="typeBudget">
+            <mat-option *ngFor="let t of typeBudgets" [value]="t.libelle">
+              {{ t.libelle }}
+            </mat-option>
+          </mat-select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="rubriquesFonctionnement.length === 0">لا توجد </p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">إلغاء</button>
+  <button mat-raised-button color="primary" (click)="save()">حفظ</button>
+</mat-dialog-actions>-->
+<h2 mat-dialog-title>🧾 تفويض الاعتمادات المالية</h2>
+
+<mat-dialog-content [formGroup]="formCentral" class="dialog-content">
+
+  <!-- =========================
+       INFOS GLOBALES
+  ========================== -->
+  <div class="global-type-budget">
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>نوع الميزانية الخاص بالمشروع</mat-label>
+      <mat-select formControlName="typeBudgetGlobal">
+        <mat-option *ngFor="let t of typeBudgets" [value]="t.libelle">
+          {{ t.libelle }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>🗓️ تاريخ تفويض الاعتماد</mat-label>
+      <input matInput type="date" formControlName="dateDelegation">
+    </mat-form-field>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- =========================
+       INVESTISSEMENT
+  ========================== -->
+  <h3>نفقات الاستثمار</h3>
+
+  <table class="rubrique-table">
+    <thead>
+        <tr>
+        <th>{{ 'rubriquesFinancieres.nomRubrique' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantPropose' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantDelegue' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.typeBudget' | translate }}</th>
+        <th>{{ 'projet.decision' | translate }}</th>
+      </tr>
+    </thead>
+
+    <tbody formArrayName="rubriquesInvestissement">
+      <tr *ngFor="let r of rubriquesInvestissement.controls; let i = index"
+          [formGroupName]="i"
+          [class.ligne-bloquee]="r.get('decision')?.value !== 'VALIDEE'">
+
+        <td>{{ r.get('nomRubrique')?.value }}</td>
+        <td>{{ r.get('montantPropose')?.value }}</td>
+
+        <td>
+          <input matInput type="number" formControlName="montantDelegue">
+        </td>
+
+        <td>
+          <mat-select formControlName="typeBudget">
+            <mat-option *ngFor="let t of typeBudgets" [value]="t.libelle">
+              {{ t.libelle }}
+            </mat-option>
+          </mat-select>
+        </td>
+
+        <td>
+          <mat-select formControlName="decision">
+            <mat-option value="VALIDEE">✅ مصادق عليها</mat-option>
+            <mat-option value="REJETEE">❌ مرفوضة</mat-option>
+            <mat-option value="SURSEOIR">⏸️ مؤجلة</mat-option>
+          </mat-select>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="rubriquesInvestissement.length === 0">لا توجد نفقات</p>
+
+  <mat-divider></mat-divider>
+
+  <!-- =========================
+       FONCTIONNEMENT
+  ========================== -->
+  <h3>نفقات التسيير</h3>
+
+  <table class="rubrique-table">
+    <thead>
+        <tr>
+        <th>{{ 'rubriquesFinancieres.nomRubrique' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantPropose' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.montantDelegue' | translate }}</th>
+        <th>{{ 'rubriquesFinancieres.typeBudget' | translate }}</th>
+        <th>{{ 'projet.decision' | translate }}</th>
+      </tr>
+    </thead>
+
+    <tbody formArrayName="rubriquesFonctionnement">
+      <tr *ngFor="let r of rubriquesFonctionnement.controls; let i = index"
+          [formGroupName]="i"
+          [class.ligne-bloquee]="r.get('decision')?.value !== 'VALIDEE'">
+
+        <td>{{ r.get('nomRubrique')?.value }}</td>
+        <td>{{ r.get('montantPropose')?.value }}</td>
+
+        <td>
+          <input matInput type="number" formControlName="montantDelegue">
+        </td>
+
+        <td>
+          <mat-select formControlName="typeBudget">
+            <mat-option *ngFor="let t of typeBudgets" [value]="t.libelle">
+              {{ t.libelle }}
+            </mat-option>
+          </mat-select>
+        </td>
+
+        <td>
+          <mat-select formControlName="decision">
+            <mat-option value="VALIDEE">✅ مصادق عليها</mat-option>
+            <mat-option value="REJETEE">❌ مرفوضة</mat-option>
+            <mat-option value="SURSEOIR">⏸️ مؤجلة</mat-option>
+          </mat-select>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="rubriquesFonctionnement.length === 0">لا توجد نفقات</p>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">إلغاء</button>
+  <button mat-raised-button color="primary" (click)="save()">حفظ</button>
+</mat-dialog-actions>

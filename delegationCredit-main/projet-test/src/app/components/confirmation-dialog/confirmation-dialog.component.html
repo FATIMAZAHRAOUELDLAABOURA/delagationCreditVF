@@ -1,0 +1,18 @@
+<h2 mat-dialog-title class="dialog-title">
+  {{ 'general.confirmationSupp' | translate }}
+</h2>
+<mat-divider></mat-divider>
+<mat-dialog-content class="dialog-content" dir="rtl">
+  {{ 'general.Qconfirmation' | translate }}
+</mat-dialog-content>
+<mat-dialog-actions class="dialog-actions" >
+  <button mat-button (click)="onNoClick()" color="warn">
+    <mat-icon style="margin-right: 8px;">cancel</mat-icon>
+    {{ 'buttons.annuler' | translate }}
+  </button>
+  <button mat-button color="primary" [mat-dialog-close]="'confirm'">
+    <mat-icon style="margin-right: 8px;">check_circle</mat-icon>
+    {{ 'buttons.confirmation' | translate }}
+  </button>
+</mat-dialog-actions>
+

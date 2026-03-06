@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>📝 إضافة رأيك</h2>
+
+<mat-dialog-content [formGroup]="opinionForm">
+  <!-- القرار -->
+  <div style="margin-bottom: 16px;">
+    <label style="font-weight: bold; display: block;">القرار</label>
+    <mat-form-field appearance="outline" style="width:100%">
+      <mat-select formControlName="decision" placeholder="اختر القرار">
+        <mat-option value="VALIDEE">مصادقة أولية</mat-option>
+        <mat-option value="REJETEE">رفض</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+    <!-- الملاحظات -->
+  <div style="margin-bottom: 16px;">
+    <label style="font-weight: bold; display: block;">ملاحظات</label>
+    <mat-form-field appearance="outline" style="width:100%">
+      <textarea matInput placeholder="اكتب ملاحظاتك هنا" formControlName="commentaire"></textarea>
+    </mat-form-field>
+  </div>
+
+  <!-- المبلغ المقترح -->
+  <div style="margin-bottom: 16px;">
+    <label style="font-weight: bold; display: block;">المبلغ المقترح</label>
+    <mat-form-field appearance="outline" style="width:100%">
+      <input matInput type="number" placeholder="أدخل المبلغ المقترح" formControlName="montantPropose">
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions style="justify-content: flex-start;">
+  <button mat-button (click)="cancel()">إلغاء</button>
+  <button mat-raised-button color="primary" (click)="submit()">حفظ</button>
+</mat-dialog-actions>
+
+

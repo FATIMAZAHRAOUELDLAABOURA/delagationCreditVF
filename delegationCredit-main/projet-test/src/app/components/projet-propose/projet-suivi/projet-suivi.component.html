@@ -1,0 +1,74 @@
+<mat-dialog-content class="suivi-dialog-container">
+
+  <!-- HEADER FIXE -->
+  <div class="suivi-dialog-header">
+    <h2 class="title"> تتبع المشروع</h2>
+    <button mat-icon-button color="warn" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- CONTENU SCROLLABLE -->
+  <div class="suivi-dialog-content" *ngIf="demande">
+  <div class="rubrique-card date-card">
+  <mat-form-field appearance="outline">
+    <mat-label>تاريخ بداية الأشغال</mat-label>
+    <input matInput type="date" [(ngModel)]="demande.dateDebutTravaux">
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>تاريخ نهاية الأشغال</mat-label>
+    <input matInput type="date" [(ngModel)]="demande.dateFinTravaux">
+  </mat-form-field>
+</div>
+<mat-divider></mat-divider>
+    
+    <!-- 🟦 RUBRIQUES INVESTISSEMENT -->
+    <h3> مصاريف الاستثمار</h3>
+    <ng-container *ngFor="let r of demande.rubriques | filterRubriques:'INVESTISSEMENT'">
+      <div class="rubrique-card invest-card" *ngIf="r.montantDelegue > 0">
+        <p><strong>النوع :</strong> {{ r.nomRubrique }}</p>
+        <p><strong>المبلغ المفوض :</strong> {{ r.montantDelegue | number }}</p>
+
+        <mat-form-field appearance="outline">
+          <mat-label>مرجع الصفقة</mat-label>
+          <input matInput [(ngModel)]="r.refMarche">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>الالتزام المالي</mat-label>
+          <input matInput type="number" [(ngModel)]="r.engagementFinancier">
+        </mat-form-field>
+
+        <mat-divider></mat-divider>
+      </div>
+    </ng-container>
+
+    <!-- 🟩 RUBRIQUES FONCTIONNEMENT -->
+    <h3 style="margin-top:20px"> مصاريف التسيير</h3>
+    <ng-container *ngFor="let r of demande.rubriques | filterRubriques:'FONCTIONNEMENT'">
+      <div class="rubrique-card" *ngIf="r.montantDelegue > 0">
+        <p><strong>النوع :</strong> {{ r.nomRubrique }}</p>
+        <p><strong>المبلغ المفوض :</strong> {{ r.montantDelegue | number }}</p>
+
+        <mat-form-field appearance="outline">
+          <mat-label>مرجع الصفقة </mat-label>
+          <input matInput [(ngModel)]="r.refMarche">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>الالتزام المالي</mat-label>
+          <input matInput type="number" [(ngModel)]="r.engagementFinancier">
+        </mat-form-field>
+
+        <mat-divider></mat-divider>
+      </div>
+    </ng-container>
+    
+    <!-- BOUTONS -->
+    <div class="suivi-dialog-actions">
+      <button mat-raised-button color="primary" (click)="saveSuivi()">💾 حفظ التتبع</button>
+      <button mat-raised-button color="warn" (click)="close()">❌ إغلاق</button>
+    </div>
+
+  </div>
+</mat-dialog-content>

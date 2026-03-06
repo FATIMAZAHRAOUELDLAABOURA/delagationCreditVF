@@ -1,0 +1,202 @@
+/* 🌐 Direction RTL globale */
+:host {
+  direction: rtl;
+  font-family: "Tajawal", sans-serif;
+  display: block;
+  height: 100vh;
+}
+
+/* 🔵 Container sidenav */
+.sidenav-root {
+  height: 100vh; /* prend toute la hauteur de la fenêtre */
+}
+
+/* 🟢 Sidebar détails */
+.details-sidebar {
+  width: 900px;             /* largeur fixe ou ajustable */
+  max-width: 95vw;          /* responsive sur petits écrans */
+  height: 100%;             /* prend toute la hauteur */
+  overflow-y: auto;         /* scroll si contenu trop grand */
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* Header de la sidebar */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Section détail */
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Tableau des rubriques */
+.rubrique-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.rubrique-table th,
+.rubrique-table td {
+  padding: 8px 12px;
+  text-align: right;
+}
+
+.rubrique-table th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+  color: #37474f;
+}
+
+/* Texte pour rubriques vides */
+.no-rubrique {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  padding: 10px 0;
+  margin: 0;
+}
+
+/* === Global card style === */
+.projet-card {
+  width: 100%;
+  margin: 25px auto;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background-color: #fafafa;
+}
+
+/* === Titre === */
+mat-card-title {
+  font-size: 1.6em;
+  font-weight: 600;
+  color: #00695c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === En-tête (bouton ajouter) === */
+.header {
+  display: flex;
+  justify-content: space-between; /* ✅ input à gauche, bouton à droite */
+  align-items: center;
+  flex-wrap: wrap; /* ✅ responsive : passe en colonne sur petits écrans */
+  gap: 15px;
+  padding: 10px 0 5px 0;
+}
+
+
+/* === Formulaire de recherche === */
+.search-form {
+  flex: 0 0 auto; /* ❌ n’occupe pas tout l’espace */
+  margin-right: 15px;
+
+}
+
+.search-form mat-form-field {
+  width: 250px; /* ✅ largeur maîtrisée */
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+
+.actions-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: 11px;
+}
+
+/* Rubrique card */
+.rubrique-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 10px;
+  border-inline-end: 5px solid #4caf50; /* par défaut FONCTIONNEMENT */
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Investissement */
+.invest-card {
+  border-inline-end: 5px solid #1976d2;
+  background-color: #f0f8ff;
+}
+
+/* Effet hover */
+.rubrique-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Texte des cards */
+.rubrique-card p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #424242;
+}
+
+/* Inputs */
+mat-form-field {
+  width: 100%;
+}
+
+/* Boutons */
+button {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .details-sidebar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .rubrique-card {
+    padding: 12px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* === Bouton === */
+.header button {
+  font-weight: 500;
+  background-color: #00796b !important;
+  color: white !important;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 105, 92, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-left: 15px;
+}
+
+.header button:hover {
+  background-color: #004d40 !important;
+  transform: scale(1.03);
+}
+
+/* === Icône du bouton === */
+.header mat-icon {
+  font-size: 20px;
+}

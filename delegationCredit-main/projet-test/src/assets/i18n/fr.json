@@ -1,0 +1,300 @@
+{
+  "DASHBOARD": "Tableau de bord",
+  "Projetsproposes":"Projets proposés",
+  "Gestionutilisateur": "Gestion des utilisateurs",
+  "MASSARIF_ISTIMAR": "Frais d'investissement",
+  "MASSARIF_TASSIR": "Frais de fonctionnement",
+  "COMITE_CENTRAL":"comite centrale",
+  "AVIS":"Avis",
+  "delegation_of_funds": "Délégation d'engagement",
+  "track_delegation_of_funds": "Suivi de la délégation d'engagement",
+  "propose_and_track_projects": "Proposer et suivre les projets",
+  "track_projects": "Suivi des projets",
+  "detailsSuivi": "Détails du suivi",
+  "parametrage":"Paramétrage Général",
+  "LIST_USERS":"Liste des utilisateurs",
+  "noteDelegation": "Note de délégation des crédits",
+  "tableaubord": "Tableau de bord",
+
+  "PAGINATOR": {
+    "ITEMS_PER_PAGE": "Éléments par page :",
+    "NEXT_PAGE": "Page suivante",
+    "PREVIOUS_PAGE": "Page précédente",
+    "FIRST_PAGE": "Première page",
+    "LAST_PAGE": "Dernière page",
+    "RANGE": "{{start}} - {{end}} sur {{length}}"
+  },
+"general":{
+    "action": "Action",
+    "recherche":"Recherche",
+    "logout":"Logout",
+    "retour":"Retour",
+    "confirmationSoumission":"Voulez-vous vraiment soumettre cette demande ?",
+     "libelle": "Libellé",
+     "Qconfirmation":"Êtes-vous sûr de vouloir supprimer cet élément ?",
+     "confirmationSupp":"Confirmation de suppression",
+       "suivi":"suivi"
+},
+"buttons":{
+    "ajouter":"Ajouter",
+    "ajouteretatfinanciere":"ajouter Situation financière",
+    "enregistrer":"Enregistrer",
+    "annuler":"Annuler",
+    "editer":"Editer",
+    "details":"Détails",
+    "login":"Login",
+    "newUser":"Nouveau utilisateur",
+    "confirmation":"Confirmer",
+    "delete":"Supprimer",
+    "envoyer":"Envoyer",
+    "telecharger":"Telecharger",
+    "imprimer":"Imprimer",
+    "accueil":"Accueil",
+    "deconnecter":"Se déconnecter",
+    "genererPdf" : "Générer PDF",
+    "generer":"Generer",
+    "fermer": "Fermer",
+    "imprimer_recu": "Imprimer le reçu"
+},
+
+"dialog": {
+    "title": "Nouvelle Demande",
+    "generalTitle": "Informations Générales",
+    "rubriquesTitle": "Rubriques"
+  },
+  "rubrique": {
+    "nomRubrique": "Nom Rubrique",
+    "montant": "Montant",
+    "add": "Ajouter Rubrique",
+    "removeTooltip": "Supprimer"
+  },
+  "options": {
+    "typeCentre": {
+      "centre_sante": "Centre de Santé",
+      "ecole": "École",
+      "commune": "Commune",
+      "autre": "Autre"
+    },
+    "typeEngagement": {
+      "achat": "Achat",
+      "maintenance": "Maintenance",
+      "formation": "Formation",
+      "autre": "Autre"
+    }
+  },
+  "actions": {
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "add": "Ajouter",
+    "delete": "Supprimer"
+  },
+  "validation": {
+    "required": "Ce champ est requis",
+    "invalidNumber": "Nombre invalide",
+    "min": "La valeur doit être supérieure ou égale à {{min}}",
+    "max": "La valeur doit être inférieure ou égale à {{max}}"
+  },
+"SNACKBAR": {
+    "DECISION_ENREGISTREE": "Décision enregistrée avec succès.",
+    "ERREUR": "Une erreur est survenue.",
+    "FERMER": "Fermer"
+},
+"regions":{
+      "tanger":"Tanger-Tétouan-Al Hoceïma",
+      "oriental":"Oriental",
+      "fes":"Fès-Meknès",
+      "rabat":"Rabat-Salé-Kénitra",
+      "benimellal":"Béni Mellal-Khénifra",
+      "casa":"Casablanca-Settat",
+      "marrakech":"Marrakech-Safi",
+      "draa":"Drâa-Tafilalet",
+      "souss":"Souss-Massa",
+      "guelmim":"Guelmim-Oued Noun",
+      "laayoune":"Laâyoune-Sakia El Hamra",
+      "dakhla":"Dakhla-Oued Ed-Dahab"
+},
+"tangerProvinces":{
+      "tangerAssilah":"Tanger-Assilah",
+      "mdiqFnideq":"M'diq-Fnideq",
+      "tetouan":"Tétouan",
+      "fahsAnjra":"Fahs-Anjra",
+      "larache":"Larache",
+      "hoceïma":"Hoceïma",
+      "chefchaouen":"Chefchaouen",
+      "ouezzane":"Ouezzane"
+},
+"orientalProvinces":{
+      "oujda":"Oujda-Angad",
+      "nador":"Nador",
+      "driouch":"Driouch",
+      "jerada":"Jerada",
+      "berkane":"Berkane",
+      "taourirt":"Taourirt",
+      "guercif":"Guercif",
+      "figuig":"Figuig"
+},
+"fesProvinces":{
+      "fes":"Fès",
+      "meknes":"Meknès",
+      "taza":"Taza",
+      "hajeb":"El Hajeb",
+      "ifrane":"Ifrane",
+      "moulayYaacoub":"Moulay Yaâcoub",
+      "sefrou":"Séfrou",
+      "boulemane":"Boulemane",
+      "taounate":"Taounate"
+},
+"rabatProvinces":{
+      "rabat":"Rabat",
+      "sale":"Salé",
+      "temara":"Skhirate-Témara",
+      "kenitra":"Kénitra",
+      "khemisset":"Khémisset",
+      "sidiKacem":"Sidi Kacem",
+      "sidiSlimane":"Sidi Slimane"
+},
+"benimellalProvinces":{
+      "beniMellal":"Béni-Mellal",
+      "azilal":"Azilal",
+      "fquihBenSalah":"Fquih Ben Salah",
+      "khenifra":"Khénifra",
+      "khouribga":"Khouribga"
+},
+"casaProvinces":{
+      "casablancaAnfa":"Casablanca-Anfa",
+      "merseltan":"El Fida Mes Seltan",
+      "ainSebaa":"Ain Sebaa",
+      "hayhassani":"Hay Hassani",
+      "ainchok":"Ain Chok",
+      "sidiBernoussi":"sidi Bernoussi",
+      "benMsik":"Ben Msik",
+      "moulayRchid":"Moulay Rchid ",
+      "mohammedia":"Mohammédia",
+      "jadida":"Jadida",
+      "nouaceur":"Nouaceur",
+      "mediouna":"Médiouna",
+      "benslimane":"Benslimane",
+      "berrechid":"Berrechid",
+      "settat":"Settat",
+      "sidiBennour":"Sidi Bennour"
+},
+"marrakechProvinces":{
+      "marrakech":"Marrakech",
+      "chichaoua":"Chichaoua",
+      "haouz":"Al Haouz",
+      "kelaaSraghna":"El Kelaâ des Sraghna",
+      "essaouira":"Essaouira",
+      "rehamna":"Rehamna",
+      "safi":"Safi",
+      "youssoufia":"Youssoufia"
+},
+"draaProvinces":{
+      "errachidia":"Errachidia",
+      "ouarzazate":"Ouarzazate",
+      "midelt":"Midelt",
+      "tinghir":"Tinghir",
+      "zagora":"Zagora"
+},
+"soussProvinces":{
+      "agadirIdaOutanane":"Agadir Ida-Outanane",
+      "inezganeAitMelloul":"Inezgane-Aït Melloul",
+      "haouz":"Al Haouz",
+      "kelaaSraghna":"El Kelaâ des Sraghna",
+      "chtoukaAitBaha":"Chtouka-Aït Baha",
+      "Taroudant":"Taroudant",
+      "tiznit":"Tiznit",
+      "tata":"Tata"
+},
+"guelmimProvinces":{
+      "guelmim":"Guelmim",
+      "assaZag":"Assa-Zag",
+      "tanTan":"Tan-Tan",
+      "sidiIfni":"Sidi Ifni"
+},
+"laayouneProvinces":{
+      "laâyoune":"Laâyoune",
+      "boujdour":"Boujdour",
+      "tarfaya":"Tarfaya",
+      "essemara":"Es-Semara"
+},
+"dakhlaProvinces":{
+      "ouedEdDahab":"Oued Ed-Dahab",
+      "aousserd":"Aousserd"
+},
+"messages":{
+      "bienEnregistrer":"enregistrement a été effectuée avec succès",
+      "bienModifier":" La mise à jour a été effectuée avec succès ",
+      "contacterAdmin": "Veuillez contacter l'administrateur",
+      "inactiveUser": "Utilisateur inactif ",
+      "informationIncorrect": "les informations d'identification invalides",
+      "informationValid":"Veuillez saisir des données valides",
+      "access":"Veuillez contacter l'administrateur pour activer l'accès",
+      "updateSuccess":"Mis à jour avec succés.",
+      "no_results": "Aucun résultats disponible.",
+      "no_etatfinanciere": "Aucun état financier disponible."
+},
+"LOGIN": {
+    "TITLE": "Connexion",
+    "BIENVENUE":"Bienvenue!",
+    "TITLEapp": "منصة تفويض الاعتمادات المالية",
+    "EMAIL": "Adresse e-mail",
+    "PASSWORD": "Mot de passe",
+    "SUBMIT": "Se connecter",
+    "REGISTER": "S'inscrire",
+    "FORGOT_PASSWORD": "Mot de passe oublié ?",
+    "ERROR": "Adresse e-mail ou mot de passe invalide"
+},
+"REGISTER": {
+    "TITLE": "Créer un compte",
+    "ID":"Identifiant  ",
+    "EMAIL": "Adresse e-mail",
+    "PASSWORD": "Mot de passe",
+    "ROLE": "Rôle",
+    "REGION": "Région",
+    "PROVINCE": "Province",
+    "ETABLISSEMENT": "Établissement",
+    "SUBMIT": "S'inscrire",
+    "ALREADY_ACCOUNT": "Vous avez déjà un compte ?",
+    "LOGIN": "Se connecter"
+},
+  "projet": {
+    "title_creation": "Création d'un projet",
+    "title_listeProjets": "Liste des projets proposés",
+    "generalInfo": "Informations générales",
+    "id": "Code",
+    "annee": "Année",
+    "region": "Région",
+    "province": "Province",
+    "projet": "Nom du projet",
+    "typeCentre": "Type de Centre",
+    "typeEngagement": "Type d'Engagement",
+    "commentaire": "Commentaire",
+    "typeBudget": "Type de budget",
+    "refDemande": "Référence de la demande",
+    "etatAvancement": "État d'avancement",
+    "referenceConvention": "Référence de la convention",
+    "situationImmobiliere": "Situation foncière",
+    "adresse": "Adresse",
+    "zone": "Domaine territorial",
+    "decision":"decision"
+},
+"rubriquesFinancieres": {
+    "title": "Rubriques financières",
+    "nomRubrique": "Nom Rubrique",
+    "montant": "Montant",
+    "add": "Ajouter Rubrique",
+    "refMarche": "Référence du marché",
+    "engagementFinancier": "Engagement financier",
+    "montantPropose": "Montant proposé",
+    "montantDelegue": "Montant délégué",
+    "typeBudget":" type de Budget" 
+
+},
+"roles": {
+    "ADMIN": "Administrateur",
+     "DIRECTEUR":"Directeur",
+    "CENTRALE":"Direction centrale",
+    "COORDINATEUR": "Coordinateur",
+    "DELEGEE": "Délégué"
+}
+}

@@ -1,0 +1,181 @@
+/* ======================== */
+/* Général - conteneur et filtres */
+/* ======================== */
+.filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.mat-form-field {
+  min-width: 200px;
+  flex: 1 1 200px;
+}
+
+/* ======================== */
+/* En-tête et introduction */
+/* ======================== */
+.etat-container h2 {
+  color: #2c3e50;
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.etat-container .intro {
+  background-color: #fdf6e3;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  line-height: 1.7;
+  font-size: 1rem;
+  color: #34495e;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* ======================== */
+/* Blocs investissement/fonctionnement */
+/* ======================== */
+.investissement-par-type {
+  background-color: #f4f7fa;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-left: 5px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.investissement-par-type p {
+  margin-bottom: 12px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* ======================== */
+/* Projets list */
+/* ======================== */
+.projets-item {
+  margin-bottom: 16px;
+  padding: 12px;
+  background-color: #ffffff;
+  border-left: 4px solid #1abc9c;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.projets-item p {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #16a085;
+}
+
+.projets-list {
+  padding-left: 20px;
+  color: #2c3e50;
+}
+
+/* ======================== */
+/* Tableaux - style moderne */
+/* ======================== */
+.table-section {
+  margin-bottom: 32px;
+}
+
+.tableau-invest {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tableau-invest th, .tableau-invest td {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.tableau-invest th {
+  background-color: #3498db;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tableau-invest td {
+  background-color: #ffffff;
+  color: #34495e;
+}
+
+.tableau-invest tr:nth-child(even) td {
+  background-color: #f9f9f9;
+}
+
+.tableau-invest .total-row td {
+  background-color: #2980b9;
+  color: hsl(0, 0%, 5%);
+  font-weight: 600;
+}
+
+.tableau-invest tbody tr:hover td {
+  background-color: #ecf0f1;
+  transition: background-color 0.3s;
+}
+
+/* ======================== */
+/* Responsive */
+/* ======================== */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+  }
+  
+  .mat-form-field {
+    width: 100%;
+  }
+
+  .tableau-invest th, .tableau-invest td {
+    padding: 10px 6px;
+    font-size: 0.85rem;
+  }
+}
+
+#etat-container {
+  direction: rtl;
+  text-align: right;
+}
+
+
+/* Style général du bouton */
+button[mat-raised-button] {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  margin-top: 4px;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  direction: rtl; /* pour l'arabe */
+}
+
+/* Bouton primaire actif */
+button[mat-raised-button][color="primary"]:not(:disabled) {
+  background-color: #3498db; /* bleu primaire */
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+button[mat-raised-button][color="primary"]:not(:disabled):hover {
+  background-color: #2980b9; /* bleu plus foncé au hover */
+}
+
+/* Bouton désactivé */
+button[mat-raised-button]:disabled {
+  background-color: #bdc3c7 !important; /* gris clair */
+  color: #7f8c8d !important;           /* texte gris foncé */
+  cursor: not-allowed;
+  box-shadow: none;
+}
